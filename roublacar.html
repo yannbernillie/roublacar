@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RoublaCar">
+<meta name="theme-color" content="#C0392B">
+<title>RoublaCar 🚗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Permanent+Marker&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --R: #C0392B; --Rd: #922B21; --J: #F4D03F;
+  --C: #FAF0DC; --B: #4A2C0A; --Bl: #7B4A1A;
+  --V: #1E6B3A; --G: #2C2C2C; --W: #FFFEF5;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: var(--C); }
+body { font-family: 'Lato', sans-serif; }
+
+#app {
+  width: 100%; height: 100%;
+  max-width: 480px; margin: 0 auto;
+  background: var(--W);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* HEADER */
+.hdr {
+  background: var(--R);
+  padding: 12px 20px 12px;
+  padding-top: calc(12px + var(--safe-top));
+  position: relative; overflow: hidden;
+  border-bottom: 4px solid var(--B);
+  flex-shrink: 0;
+}
+.hdr::before {
+  content: ''; position: absolute; top: -20px; right: -20px;
+  width: 110px; height: 110px; background: var(--Rd);
+  border-radius: 50%; opacity: .4;
+}
+.hdr-row { display: flex; align-items: center; gap: 12px; position: relative; }
+.logo {
+  width: 48px; height: 48px; background: var(--J);
+  border-radius: 50%; border: 3px solid var(--B);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0; box-shadow: 3px 3px 0 var(--B);
+  animation: wob 3s ease-in-out infinite;
+}
+@keyframes wob { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.ttl { font-family: 'Alfa Slab One', serif; color: var(--J); font-size: 28px; letter-spacing: -1px; text-shadow: 3px 3px 0 var(--B); line-height: 1; }
+.sub { font-family: 'Permanent Marker', cursive; color: var(--C); font-size: 11px; margin-top: 2px; opacity: .9; }
+.tagln { font-family: 'Permanent Marker', cursive; color: var(--J); font-size: 10px; margin-top: 7px; text-align: center; opacity: .85; }
+.smk { animation: fl 2s ease-in-out infinite; display: inline-block; }
+@keyframes fl { 0%,100% { transform: translateY(0); opacity: .7; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+/* SCROLLABLE CONTENT */
+.content {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(70px + var(--safe-bottom));
+}
+
+/* SCREENS */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* WELCOME */
+.wlc { padding: 24px 20px 20px; text-align: center; }
+.wh { font-size: 72px; margin-bottom: 10px; animation: bnc 1.5s ease-in-out infinite; display: block; }
+@keyframes bnc { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.wt { font-family: 'Alfa Slab One', serif; font-size: 21px; color: var(--B); margin-bottom: 6px; text-shadow: 2px 2px 0 var(--J); }
+.wb { font-size: 14px; color: var(--Bl); line-height: 1.6; margin-bottom: 18px; font-style: italic; }
+.wstrip { background: var(--B); border-radius: 10px; padding: 12px; display: flex; justify-content: space-around; margin-bottom: 18px; }
+.ws { text-align: center; }
+.wsn { font-family: 'Alfa Slab One', serif; font-size: 22px; color: var(--J); display: block; }
+.wsl { font-size: 10px; color: var(--C); opacity: .7; text-transform: uppercase; letter-spacing: .5px; }
+.wrules { background: var(--C); border: 2px dashed var(--Bl); border-radius: 10px; padding: 13px; text-align: left; margin-bottom: 18px; }
+.wrt { font-family: 'Permanent Marker', cursive; font-size: 13px; color: var(--R); margin-bottom: 8px; }
+.wr { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 5px; font-size: 12px; color: var(--B); line-height: 1.4; }
+
+/* INSTALL BANNER */
+.install-hint {
+  background: linear-gradient(135deg, var(--B), var(--Bl));
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.install-hint-text { flex: 1; }
+.install-hint-title { font-family: 'Permanent Marker', cursive; color: var(--J); font-size: 12px; margin-bottom: 3px; }
+.install-hint-sub { font-size: 11px; color: rgba(255,255,255,.75); line-height: 1.4; }
+.install-close { background: none; border: none; color: rgba(255,255,255,.5); font-size: 18px; cursor: pointer; padding: 0 4px; }
+
+/* FORM */
+.form-wrap { padding: 22px 20px 18px; background: var(--B); position: relative; }
+.form-lbl {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  background: var(--J); color: var(--B); font-family: 'Permanent Marker', cursive;
+  font-size: 9px; padding: 2px 12px; border-radius: 10px; border: 2px solid var(--B); white-space: nowrap;
+}
+.frow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; position: relative; }
+.dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--C); flex-shrink: 0; }
+.dg { background: var(--V); } .dr { background: var(--R); }
+.vline { width: 2px; height: 14px; background: rgba(255,255,255,.3); margin-left: 5px; }
+.iw { flex: 1; position: relative; }
+.inp {
+  width: 100%; background: var(--C); border: 2px solid var(--Bl);
+  border-radius: 6px; padding: 11px 14px; font-family: 'Lato', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--B); outline: none;
+  -webkit-appearance: none; transition: border-color .2s;
+}
+.inp:focus { border-color: var(--J); }
+.drop {
+  position: absolute; top: calc(100% + 3px); left: 0; right: 0;
+  background: var(--W); border: 2px solid var(--B); border-radius: 8px;
+  z-index: 999; box-shadow: 4px 5px 0 var(--B);
+  overflow: hidden; max-height: 200px; overflow-y: auto; display: none;
+}
+.drop.open { display: block; }
+.di {
+  padding: 11px 14px; cursor: pointer; border-bottom: 1px solid #eee;
+  font-size: 14px; font-weight: 700; color: var(--B);
+  display: flex; align-items: center; gap: 8px;
+}
+.di:last-child { border-bottom: none; }
+.di.hi, .di:active { background: var(--J); }
+.btn-go {
+  width: 100%; background: var(--J); color: var(--B);
+  border: 3px solid var(--Bl); border-radius: 8px; padding: 14px;
+  font-family: 'Alfa Slab One', serif; font-size: 19px; letter-spacing: 1px;
+  cursor: pointer; margin-top: 6px; box-shadow: 4px 4px 0 var(--Bl);
+  -webkit-appearance: none; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn-go:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--Bl); }
+.btn-go:disabled { opacity: .5; }
+
+/* RESULTS */
+.result-wrap { padding: 16px 16px 20px; }
+.route-card {
+  background: var(--B); border-radius: 12px; padding: 16px;
+  margin-bottom: 18px; position: relative; overflow: hidden;
+}
+.route-from-to {
+  font-family: 'Alfa Slab One', serif; color: var(--J); font-size: 19px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.3); margin-bottom: 12px; line-height: 1.2;
+}
+.rarr { color: rgba(255,255,255,.4); margin: 0 6px; }
+.route-stats { display: flex; gap: 8px; margin-bottom: 14px; }
+.rstat { flex: 1; background: rgba(255,255,255,.1); border-radius: 8px; padding: 9px; text-align: center; }
+.rstat-i { font-size: 18px; display: block; margin-bottom: 2px; }
+.rstat-v { font-size: 11px; font-weight: 900; color: var(--J); display: block; }
+.rstat-l { font-size: 9px; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .5px; }
+.big-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; background: var(--J); color: var(--B);
+  border: none; border-radius: 10px; padding: 15px;
+  font-family: 'Alfa Slab One', serif; font-size: 17px; letter-spacing: 1px;
+  text-decoration: none; box-shadow: 0 4px 0 rgba(0,0,0,.3);
+  -webkit-appearance: none; cursor: pointer;
+}
+.big-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.3); }
+.map-hint { font-size: 10px; color: rgba(255,255,255,.5); text-align: center; margin-top: 7px; font-style: italic; }
+
+.sec-title {
+  font-family: 'Permanent Marker', cursive; color: var(--B); font-size: 13px;
+  margin: 16px 0 10px; text-transform: uppercase; letter-spacing: 1px;
+  display: flex; align-items: center; gap: 6px;
+}
+.sec-title::after {
+  content: ''; flex: 1; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--B) 0, var(--B) 6px, transparent 6px, transparent 12px);
+  opacity: .25;
+}
+
+.ms {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  background: var(--J); border: 2px solid var(--B);
+  border-radius: 8px; margin-bottom: 10px; box-shadow: 2px 2px 0 var(--B);
+}
+.ms-i { font-size: 20px; }
+.ms-t { font-family: 'Permanent Marker', cursive; color: var(--B); font-size: 11px; line-height: 1.4; }
+
+.stop-card {
+  background: var(--W); border: 2px solid var(--B);
+  border-radius: 10px; margin-bottom: 10px; overflow: hidden; box-shadow: 3px 3px 0 var(--B);
+}
+.stop-row { display: flex; align-items: stretch; }
+.stop-badge {
+  width: 46px; background: var(--B); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font-size: 21px;
+  flex-shrink: 0; padding: 10px 0; gap: 4px;
+}
+.stop-badge-lbl {
+  font-size: 7px; color: var(--C); font-weight: 900; text-transform: uppercase;
+  writing-mode: vertical-lr; transform: rotate(180deg); opacity: .7; letter-spacing: .5px;
+}
+.stop-body { flex: 1; padding: 9px 11px; }
+.stop-name { font-family: 'Alfa Slab One', serif; font-size: 13px; color: var(--B); margin-bottom: 3px; }
+.stop-meta { font-size: 11px; color: var(--Bl); margin-bottom: 5px; display: flex; align-items: center; gap: 4px; }
+.stop-km {
+  background: var(--R); color: #fff; font-family: 'Alfa Slab One', serif;
+  font-size: 10px; padding: 2px 7px; border-radius: 10px; margin-left: auto; flex-shrink: 0;
+}
+.stop-desc { font-size: 11px; color: var(--G); font-style: italic; line-height: 1.5; margin-bottom: 5px; }
+.stop-spec { font-size: 11px; color: var(--R); font-weight: 700; margin-bottom: 6px; }
+.stop-maps-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--V); color: #fff; font-size: 10px; font-weight: 700;
+  padding: 5px 11px; border-radius: 8px; text-decoration: none;
+  font-family: 'Lato', sans-serif; border: none; cursor: pointer;
+}
+.km-sep {
+  text-align: center; font-size: 10px; color: var(--Bl);
+  font-family: 'Permanent Marker', cursive; margin: 3px 0; opacity: .6;
+}
+.btn-new {
+  width: 100%; background: var(--R); color: #fff; border: 3px solid var(--B);
+  border-radius: 8px; padding: 13px; font-family: 'Alfa Slab One', serif;
+  font-size: 17px; letter-spacing: 1px; cursor: pointer; margin-top: 10px;
+  box-shadow: 4px 4px 0 var(--B); -webkit-appearance: none;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn-new:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--B); }
+
+/* BOTTOM NAV */
+.bnav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: var(--B); border-top: 3px solid var(--R);
+  padding: 8px 20px; padding-bottom: calc(8px + var(--safe-bottom));
+  display: flex; justify-content: space-around; z-index: 500;
+}
+.nb { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: none; cursor: pointer; padding: 4px 10px; border-radius: 6px; }
+.nbi { font-size: 20px; }
+.nbl { font-size: 9px; color: var(--C); font-weight: 700; text-transform: uppercase; opacity: .7; }
+
+/* INSTALL SCREEN */
+.install-screen { padding: 24px 20px; }
+.install-step {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--C); border: 2px solid var(--B);
+  border-radius: 10px; padding: 14px; margin-bottom: 12px;
+  box-shadow: 2px 2px 0 var(--B);
+}
+.install-num {
+  width: 32px; height: 32px; background: var(--R); color: #fff;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Alfa Slab One', serif; font-size: 16px; flex-shrink: 0;
+  border: 2px solid var(--B);
+}
+.install-step-text h3 { font-family: 'Alfa Slab One', serif; color: var(--B); font-size: 14px; margin-bottom: 4px; }
+.install-step-text p { font-size: 12px; color: var(--Bl); line-height: 1.5; }
+.install-step-text code { background: var(--B); color: var(--J); padding: 1px 6px; border-radius: 4px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div class="logo">🚗</div>
+      <div>
+        <div class="ttl">RoublaCar</div>
+        <div class="sub">Le GPS des bons vivants</div>
+      </div>
+    </div>
+    <div class="tagln">
+      <span class="smk">💨</span> Café · Clope · Ballon de rouge · Route nationale <span class="smk">💨</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- WELCOME -->
+    <div id="screen-welcome" class="screen active">
+      <div class="wlc">
+        <span class="wh">🧔</span>
+        <div class="wt">Salut le Roublard !</div>
+        <div class="wb">
+          T'as pas envie de l'autoroute à 40 balles le plein ?<br>
+          Prends la nationale, arrête-toi dans les rades,<br>
+          bois un café, tape la causette au patron.<br>
+          <strong>C'est ça, la vraie France.</strong>
+        </div>
+
+        <div id="install-banner" class="install-hint">
+          <div style="font-size:28px">📱</div>
+          <div class="install-hint-text">
+            <div class="install-hint-title">Installer sur ton iPhone !</div>
+            <div class="install-hint-sub">Safari → <strong style="color:var(--J)">Partager</strong> → <strong style="color:var(--J)">Sur l'écran d'accueil</strong></div>
+          </div>
+          <button class="install-close" onclick="document.getElementById('install-banner').style.display='none'">✕</button>
+        </div>
+
+        <div class="wstrip">
+          <div class="ws"><span class="wsn">☕</span><span class="wsl">Café chaud</span></div>
+          <div class="ws"><span class="wsn">🍷</span><span class="wsl">Pinard frais</span></div>
+          <div class="ws"><span class="wsn">🚬</span><span class="wsl">Gitane grillée</span></div>
+          <div class="ws"><span class="wsn">🏇</span><span class="wsl">PMU ouvert</span></div>
+        </div>
+
+        <div class="wrules">
+          <div class="wrt">⚖️ La Charte du Roublard</div>
+          <div class="wr"><span>🛣️</span><span>Pas d'autoroute. La nationale, c'est la vie.</span></div>
+          <div class="wr"><span>⏱️</span><span>On n'est pas pressé. On arrive quand on arrive.</span></div>
+          <div class="wr"><span>🍺</span><span>Chaque rade mérite une escale.</span></div>
+          <div class="wr"><span>🗣️</span><span>Le patron se salue. On dit bonjour à la salle.</span></div>
+          <div class="wr"><span>📻</span><span>On laisse la radio sur France Bleu.</span></div>
+        </div>
+
+        <button class="btn-go" onclick="showScreen('form')">🗺️ LANCER LA VADROUILLE</button>
+        <br><br>
+        <button class="btn-go" style="background:var(--B);color:var(--J);border-color:var(--Bl)" onclick="showScreen('install')">
+          📱 INSTALLER L'APPLI
+        </button>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div id="screen-form" class="screen">
+      <div class="form-wrap">
+        <div class="form-lbl">🗺️ PLAN DE ROUTE DU VIEUX BOUGRE</div>
+        <div class="frow">
+          <div class="dot dg"></div>
+          <div class="iw">
+            <input class="inp" id="inp-dep" type="text" placeholder="Départ — ex: Angoulême"
+              autocomplete="off" autocorrect="off" spellcheck="false"
+              oninput="handleInput('dep', this.value)"
+              onkeydown="handleKey(event,'dep')">
+            <div class="drop" id="drop-dep"></div>
+          </div>
+        </div>
+        <div class="vline" style="margin-left:5px"></div>
+        <div class="frow">
+          <div class="dot dr"></div>
+          <div class="iw">
+            <input class="inp" id="inp-arr" type="text" placeholder="Arrivée — ex: Bayonne"
+              autocomplete="off" autocorrect="off" spellcheck="false"
+              oninput="handleInput('arr', this.value)"
+              onkeydown="handleKey(event,'arr')">
+            <div class="drop" id="drop-arr"></div>
+          </div>
+        </div>
+        <button class="btn-go" id="btn-go" onclick="go()" disabled>🍺 TROUVER LES RADES</button>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="screen-results" class="screen">
+      <div class="result-wrap" id="result-content"></div>
+    </div>
+
+    <!-- INSTALL -->
+    <div id="screen-install" class="screen">
+      <div class="install-screen">
+        <div style="font-family:'Alfa Slab One',serif;font-size:20px;color:var(--B);margin-bottom:4px;text-shadow:2px 2px 0 var(--J)">📱 Installer RoublaCar</div>
+        <div style="font-size:13px;color:var(--Bl);margin-bottom:20px;font-style:italic">Sur l'écran d'accueil de ton iPhone, comme une vraie appli</div>
+
+        <div class="install-step">
+          <div class="install-num">1</div>
+          <div class="install-step-text">
+            <h3>Ouvre dans Safari</h3>
+            <p>Cette page doit être ouverte dans <strong>Safari</strong> (pas Chrome). Si tu es sur Chrome, copie l'URL et colle-la dans Safari.</p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="install-num">2</div>
+          <div class="install-step-text">
+            <h3>Appuie sur Partager</h3>
+            <p>Appuie sur l'icône <strong>Partager</strong> (carré avec flèche vers le haut) en bas de Safari.</p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="install-num">3</div>
+          <div class="install-step-text">
+            <h3>Sur l'écran d'accueil</h3>
+            <p>Fais défiler et appuie sur <code>Sur l'écran d'accueil</code>, puis <strong>Ajouter</strong>.</p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="install-num">4</div>
+          <div class="install-step-text">
+            <h3>C'est installé !</h3>
+            <p>RoublaCar apparaît sur ton écran d'accueil avec son icône. Lance-la comme une vraie appli, sans Safari visible.</p>
+          </div>
+        </div>
+
+        <div style="background:var(--J);border:2px solid var(--B);border-radius:10px;padding:14px;box-shadow:2px 2px 0 var(--B);margin-top:8px;">
+          <div style="font-family:'Permanent Marker',cursive;color:var(--B);font-size:13px;margin-bottom:6px">⚠️ Important</div>
+          <div style="font-size:12px;color:var(--B);line-height:1.5">Ce fichier <code style="background:var(--B);color:var(--J);padding:1px 5px;border-radius:4px">.html</code> doit d'abord être hébergé en ligne (GitHub Pages, Netlify, etc.) ou envoyé par iCloud/AirDrop sur ton iPhone et ouvert dans Safari.</div>
+        </div>
+
+        <button class="btn-new" style="margin-top:16px" onclick="showScreen('welcome')">← RETOUR</button>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+
+  <div class="bnav">
+    <button class="nb" onclick="showScreen('welcome')"><span class="nbi">🏠</span><span class="nbl">Accueil</span></button>
+    <button class="nb" onclick="showScreen('form')"><span class="nbi">🗺️</span><span class="nbl">Route</span></button>
+    <button class="nb" id="nav-rades" onclick="showScreen('results')" style="opacity:.4"><span class="nbi">☕</span><span class="nbl">Rades</span></button>
+    <button class="nb" onclick="showScreen('install')"><span class="nbi">📱</span><span class="nbl">Installer</span></button>
+  </div>
+</div>
+
+<script>
+const VILLES = [
+  "Abbeville","Agen","Aix-en-Provence","Ajaccio","Albi","Alençon","Alès","Amiens",
+  "Angers","Angoulême","Annecy","Antibes","Arles","Arras","Aubagne","Auch","Aurillac",
+  "Auxerre","Avignon","Avranches","Bayonne","Beauvais","Belfort","Besançon","Béziers",
+  "Biarritz","Blois","Bordeaux","Boulogne-sur-Mer","Bourg-en-Bresse","Bourges","Brest",
+  "Caen","Cahors","Calais","Cambrai","Cannes","Carcassonne","Castres","Châlons-en-Champagne",
+  "Chambéry","Charleville-Mézières","Chartres","Cherbourg","Clermont-Ferrand","Colmar",
+  "Compiègne","Creil","Dax","Dieppe","Dijon","Douai","Dunkerque","Épinal","Évreux",
+  "Fécamp","Flers","Foix","Fréjus","Gap","Grenoble","Guéret","Hyères","La Rochelle",
+  "La Roche-sur-Yon","Laon","Laval","Le Havre","Le Mans","Le Puy-en-Velay","Lens",
+  "Libourne","Lille","Limoges","Lisieux","Lorient","Lourdes","Lure","Lyon","Mâcon",
+  "Marseille","Maubeuge","Mende","Metz","Montauban","Montbéliard","Montélimar",
+  "Montluçon","Montpellier","Moulins","Mulhouse","Nancy","Nantes","Narbonne","Nice",
+  "Nîmes","Niort","Orléans","Paris","Pau","Périgueux","Perpignan","Poitiers","Privas",
+  "Quimper","Reims","Rennes","Rochefort","Rodez","Rouen","Royan","Saint-Brieuc",
+  "Saint-Étienne","Saint-Lô","Saint-Malo","Saint-Nazaire","Saintes","Saumur",
+  "Soissons","Strasbourg","Tarbes","Thionville","Toulon","Toulouse","Tours","Troyes",
+  "Tulle","Valence","Valenciennes","Vannes","Vendôme","Verdun","Vichy","Vienne",
+  "Villefranche-sur-Saône","Voiron"
+];
+
+const RADES_DB = [
+  {name:"Le Café du Commerce",type:"bistrot",ville:"Ruffec"},
+  {name:"Bar PMU Le Relais",type:"pmu",ville:"Barbezieux"},
+  {name:"Chez Mémère",type:"routier",ville:"Jonzac"},
+  {name:"Le Tabac de la Place",type:"tabac",ville:"Pons"},
+  {name:"Brasserie des Sports",type:"bar",ville:"Saintes"},
+  {name:"Le Café de la Gare",type:"cafe",ville:"Cognac"},
+  {name:"Chez Roger",type:"bistrot",ville:"Blaye"},
+  {name:"Le Bar du Marché",type:"bar",ville:"Libourne"},
+  {name:"Au Bon Coin",type:"bistrot",ville:"Langon"},
+  {name:"Le Relais Routier",type:"routier",ville:"Mont-de-Marsan"},
+  {name:"Café de la Mairie",type:"cafe",ville:"Tartas"},
+  {name:"Bar PMU Central",type:"pmu",ville:"Dax"},
+  {name:"Le Tabac-Presse",type:"tabac",ville:"Saint-Paul-lès-Dax"},
+  {name:"Brasserie du Coin",type:"bistrot",ville:"Peyrehorade"},
+  {name:"Le Bar Basque",type:"bar",ville:"Orthez"},
+  {name:"Au Vieux Comptoir",type:"bistrot",ville:"Pau"},
+  {name:"Le Café des Amis",type:"cafe",ville:"Aire-sur-l'Adour"},
+  {name:"Bar du Centre",type:"bar",ville:"Condom"},
+  {name:"Chez Ginette",type:"routier",ville:"Auch"},
+  {name:"Le P'tit Zinc",type:"bistrot",ville:"Agen"},
+  {name:"Tabac du Bourg",type:"tabac",ville:"Marmande"},
+  {name:"Le Café Routier",type:"routier",ville:"Bergerac"},
+  {name:"Bar des Platanes",type:"bar",ville:"Périgueux"},
+  {name:"Au Bon Vivant",type:"bistrot",ville:"Brive-la-Gaillarde"},
+  {name:"Le Relais de la Nationale",type:"routier",ville:"Ussel"},
+  {name:"Bar PMU du Stade",type:"pmu",ville:"Tulle"},
+  {name:"Le Zinc",type:"bar",ville:"Aurillac"},
+  {name:"Café de la Poste",type:"cafe",ville:"Mende"},
+  {name:"Le Comptoir Roublacard",type:"bistrot",ville:"Millau"},
+  {name:"Brasserie du Midi",type:"brasserie",ville:"Rodez"},
+  {name:"Bar de la Place",type:"bar",ville:"Châteauroux"},
+  {name:"Le PMU du Coin",type:"pmu",ville:"Bourges"},
+  {name:"Chez Marcel",type:"bistrot",ville:"Vierzon"},
+  {name:"Le Café Routier du Centre",type:"routier",ville:"Nevers"},
+  {name:"Bar des Copains",type:"bar",ville:"Moulins"},
+  {name:"La Halte du Randonneur",type:"cafe",ville:"Brioude"},
+  {name:"Chez Dédé",type:"bistrot",ville:"Issoire"},
+  {name:"Bar PMU Auvergnat",type:"pmu",ville:"Thiers"},
+  {name:"Le Zinc d'Auvergne",type:"bar",ville:"Ambert"},
+  {name:"Le Routier du Puy",type:"routier",ville:"Le Puy-en-Velay"},
+];
+
+const DESCS = {
+  bar: n => `${n} — le zinc sent le pastis, les habitués ont leur place depuis trente ans. On commande d'un regard.`,
+  pmu: n => `${n} — le PMU du coin, animé dès potron-minet. Les pronostics du tiercé se discutent âprement.`,
+  routier: n => `${n} — resto routier à l'ancienne. Assiette généreuse, carafe de rouge comprise. Les camions dehors, c'est bon signe.`,
+  tabac: n => `${n} — tabac-presse-café, pilier du village. Clopes, journal, on refait le monde jusqu'à midi.`,
+  cafe: n => `${n} — café tranquille idéal pour la pause. Terrasse l'été, comptoir l'hiver.`,
+  bistrot: n => `${n} — bistrot de caractère. Le café est serré, le pinard est honnête, le patron vous tutoie.`,
+  brasserie: n => `${n} — brasserie animée, carte ardoise, demi-pression bien tiré. Le plat du jour vaut le détour.`,
+};
+
+const TYPE_INFO = {
+  bar:      {icon:"🍺", label:"BAR"},
+  pmu:      {icon:"🏇", label:"PMU"},
+  routier:  {icon:"🚛", label:"ROUTIER"},
+  tabac:    {icon:"🚬", label:"TABAC"},
+  cafe:     {icon:"☕", label:"CAFÉ"},
+  bistrot:  {icon:"🍷", label:"BISTROT"},
+  brasserie:{icon:"🍺", label:"BRASSERIE"},
+};
+
+const SPECS = ["Café serré","Ballon de rouge","Demi pression","Café + croissant","Plat du jour","Pineau","Ricard","Kir maison"];
+
+// State
+let state = { dep: "", arr: "", hiDep: -1, hiArr: -1, currentRoute: null };
+
+// Screen management
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  document.querySelector('.content').scrollTop = 0;
+  document.getElementById('nav-rades').style.opacity = state.currentRoute ? '1' : '0.4';
+}
+
+// Autocomplete
+function normalize(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function handleInput(field, val) {
+  state[field] = val;
+  updateGoBtn();
+  const drop = document.getElementById('drop-' + field);
+  if (val.length < 2) { drop.classList.remove('open'); drop.innerHTML = ''; return; }
+  const q = normalize(val);
+  const matches = VILLES.filter(v => normalize(v).startsWith(q)).slice(0, 7);
+  if (!matches.length) { drop.classList.remove('open'); drop.innerHTML = ''; return; }
+  drop.innerHTML = matches.map((v, i) =>
+    `<div class="di" ontouchstart="" onclick="pickCity('${field}','${v}')">${'📍'} ${v}</div>`
+  ).join('');
+  drop.classList.add('open');
+  state['hi' + (field === 'dep' ? 'Dep' : 'Arr')] = -1;
+}
+
+function pickCity(field, val) {
+  state[field] = val;
+  document.getElementById('inp-' + field.replace('dep','dep').replace('arr','arr')).value = val;
+  document.getElementById('drop-' + field).classList.remove('open');
+  document.getElementById('drop-' + field).innerHTML = '';
+  updateGoBtn();
+  // Focus next field
+  if (field === 'dep') document.getElementById('inp-arr').focus();
+}
+
+function handleKey(e, field) {
+  const drop = document.getElementById('drop-' + field);
+  const items = drop.querySelectorAll('.di');
+  const hiKey = 'hi' + (field === 'dep' ? 'Dep' : 'Arr');
+  if (!drop.classList.contains('open') || !items.length) {
+    if (e.key === 'Enter') go();
+    return;
+  }
+  if (e.key === 'ArrowDown') { e.preventDefault(); state[hiKey] = Math.min(state[hiKey]+1, items.length-1); updateHi(items, state[hiKey]); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); state[hiKey] = Math.max(state[hiKey]-1, 0); updateHi(items, state[hiKey]); }
+  else if (e.key === 'Enter' && state[hiKey] >= 0) { e.preventDefault(); items[state[hiKey]].click(); }
+  else if (e.key === 'Escape') { drop.classList.remove('open'); }
+}
+
+function updateHi(items, hi) {
+  items.forEach((el, i) => el.classList.toggle('hi', i === hi));
+}
+
+function updateGoBtn() {
+  document.getElementById('btn-go').disabled = !(state.dep.trim() && state.arr.trim());
+}
+
+// Close dropdowns on outside tap
+document.addEventListener('touchstart', e => {
+  ['dep','arr'].forEach(f => {
+    const wrap = document.getElementById('inp-' + f).closest('.iw');
+    if (!wrap.contains(e.target)) {
+      document.getElementById('drop-' + f).classList.remove('open');
+    }
+  });
+});
+
+// Generate route
+function go() {
+  if (!state.dep.trim() || !state.arr.trim()) return;
+  const shuffled = [...RADES_DB].sort(() => Math.random() - 0.5);
+  const dist = 180 + Math.floor(Math.random() * 220);
+  const stops = [];
+  for (let i = 0; i < 7 && i < shuffled.length; i++) {
+    const r = shuffled[i];
+    const km = Math.round((dist / 8) * (i + 1));
+    const note = parseFloat((3.5 + Math.random() * 1.4).toFixed(1));
+    stops.push({
+      ...r, id: i+1, km,
+      description: (DESCS[r.type]||DESCS.bistrot)(r.name),
+      specialite: SPECS[Math.floor(Math.random()*SPECS.length)],
+      note,
+      mapsQuery: encodeURIComponent(r.name + ' ' + r.ville + ' France'),
+    });
+  }
+  const durMin = Math.round(dist / 70 * 60);
+  const h = Math.floor(durMin/60), m = durMin%60;
+  const tot = durMin + stops.length*20;
+  const th = Math.floor(tot/60), tm = tot%60;
+  const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(state.dep+',France')}&destination=${encodeURIComponent(state.arr+',France')}&travelmode=driving&avoid=highways`;
+
+  state.currentRoute = {dep: state.dep, arr: state.arr, dist, durMin, stops, mapsUrl,
+    duree: `${h}h${m>0?String(m).padStart(2,'0'):''}`,
+    dureeAvec: `~${th}h${tm>0?String(tm).padStart(2,'0'):''} avec escales`};
+
+  renderResults(state.currentRoute);
+  showScreen('results');
+}
+
+function renderResults(r) {
+  let html = `
+    <div class="route-card">
+      <div class="route-from-to">${r.dep} <span class="rarr">→</span> ${r.arr}</div>
+      <div class="route-stats">
+        <div class="rstat"><span class="rstat-i">🛣️</span><span class="rstat-v">~${r.dist} km</span><span class="rstat-l">Distance</span></div>
+        <div class="rstat"><span class="rstat-i">⏱️</span><span class="rstat-v">${r.duree}</span><span class="rstat-l">Route</span></div>
+        <div class="rstat"><span class="rstat-i">🍺</span><span class="rstat-v">${r.dureeAvec}</span><span class="rstat-l">Avec rades</span></div>
+      </div>
+      <a href="${r.mapsUrl}" class="big-btn">🗺️ OUVRIR DANS GOOGLE MAPS</a>
+      <div class="map-hint">Sans autoroutes · Itinéraire complet</div>
+    </div>
+    <div class="ms"><span class="ms-i">🏁</span><div class="ms-t">Départ depuis <strong>${r.dep}</strong><br>Mets le moteur, vieux bougre !</div></div>
+    <div class="sec-title">🍺 Les escales du roublard</div>
+  `;
+
+  r.stops.forEach((s, i) => {
+    const t = TYPE_INFO[s.type] || TYPE_INFO.bistrot;
+    const stars = '★'.repeat(Math.round(s.note)) + '☆'.repeat(5-Math.round(s.note));
+    html += `
+      <div class="stop-card">
+        <div class="stop-row">
+          <div class="stop-badge"><span>${t.icon}</span><span class="stop-badge-lbl">${t.label}</span></div>
+          <div class="stop-body">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px">
+              <div class="stop-name">${s.name}</div>
+              <div class="stop-km">km ${s.km}</div>
+            </div>
+            <div class="stop-meta">📍 ${s.ville} <span style="margin-left:auto;color:#F4D03F;font-size:11px;font-weight:700">${stars} ${s.note}</span></div>
+            <div class="stop-desc">${s.description}</div>
+            <div class="stop-spec">🍽️ ${s.specialite}</div>
+            <a href="https://www.google.com/maps/search/${s.mapsQuery}" class="stop-maps-btn">📍 Trouver sur Google Maps</a>
+          </div>
+        </div>
+      </div>
+    `;
+    if (i < r.stops.length - 1) {
+      html += `<div class="km-sep">↓ encore ${r.stops[i+1].km - s.km} km ↓</div>`;
+    }
+  });
+
+  html += `
+    <div class="ms" style="background:#1E6B3A"><span class="ms-i">🎉</span><div class="ms-t" style="color:#FAF0DC">Arrivée à <strong>${r.arr}</strong><br>Bien joué, sacré roublard !</div></div>
+    <button class="btn-new" onclick="showScreen('form');state.currentRoute=null;document.getElementById('nav-rades').style.opacity='0.4'">🗺️ NOUVELLE VADROUILLE</button>
+  `;
+  document.getElementById('result-content').innerHTML = html;
+}
+</script>
+</body>
+</html>
